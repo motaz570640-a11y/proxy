@@ -1,0 +1,23 @@
+const express = require("express");
+const fetch = require("node-fetch");
+
+const app = express();
+
+app.get("/", (req, res) => {
+  res.send("Proxy شغال 👍");
+});
+
+app.get("/proxy", async (req, res) => {
+  const url = req.query.url;
+
+  if (!url) {
+    return res.send("حط رابط");
+  }
+
+  const response = await fetch(url);
+  const data = await response.text();
+
+  res.send(data);
+});
+
+app.listen(3000);
